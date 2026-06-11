@@ -477,3 +477,83 @@ input, select, textarea {
   color: #EF4444;
   background: rgba(239,68,68,0.1);
 }
+
+/* ─────────────────────────────────────────
+   Rich Text Editor & Display
+───────────────────────────────────────── */
+.rich-text-editor-container {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.rich-text-editor-container:focus-within {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+.rich-text-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.rich-text-toolbar button {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #a1a1aa;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.12s ease-out;
+}
+.rich-text-toolbar button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.rich-text-toolbar button:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+.rich-text-content {
+  padding: 12px;
+  min-height: 120px;
+  outline: none;
+  color: #f4f4f5;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-y: auto;
+}
+.rich-text-content[placeholder]:empty:before {
+  content: attr(placeholder);
+  color: #4e4a6e;
+  opacity: 0.7;
+}
+
+.rich-text-display ul {
+  list-style-type: disc;
+  margin-left: 1.25rem;
+  margin-bottom: 0.5rem;
+  margin-top: 0.25rem;
+}
+.rich-text-display ol {
+  list-style-type: decimal;
+  margin-left: 1.25rem;
+  margin-bottom: 0.5rem;
+  margin-top: 0.25rem;
+}
+.rich-text-display h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+  color: #fff;
+}
+.rich-text-display p {
+  margin-bottom: 0.5rem;
+}

@@ -1,6 +1,7 @@
-﻿const User = require('../models/User');
+const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const BlacklistedToken = require('../models/BlacklistedToken');
 const generateToken = (id, role) => {
   return jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: '7d' });
 };
@@ -62,4 +63,41 @@ const loginUser = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, loginUser };
+// @desc  Logout user
+// @route POST /api/auth/logout
+// @access Private
+const logoutUser = async (req, res) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(400).json({ message: 'No token provided' });
+    }
+
+    const token = authHeader.split(' ')[1];
+
+    // Decode token to get expiration
+    const decoded = jwt.decode(token);
+    let expiresAt;
+    if (decoded && decoded.exp) {
+      expiresAt = new Date(decoded.exp * 1000);
+    } else {
+      // Fallback: 7 days from now (matches generateToken expiresIn)
+      expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    }
+
+    // Save to blacklist, ignore duplicate key error
+    try {
+      await BlacklistedToken.create({ token, expiresAt });
+    } catch (err) {
+      if (err.code !== 11000) {
+        throw err;
+      }
+    }
+
+    res.status(200).json({ message: 'Logged out successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = { registerUser, loginUser, logoutUser };

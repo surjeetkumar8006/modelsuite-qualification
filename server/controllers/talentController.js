@@ -1,4 +1,4 @@
-﻿const Task = require('../models/Task');
+const Task = require('../models/Task');
 
 // @desc  Get all available (Open) tasks
 // @route GET /api/talent/tasks/available
@@ -36,20 +36,21 @@ const getMyTasks = async (req, res) => {
 // @access Talent
 const claimTask = async (req, res) => {
   try {
-    // Two talents can both pass the status === 'Open' check before either saves,
-    // then both write Claimed. Proper fix: findOneAndUpdate({ _id, status: 'Open' })
-    const task = await Task.findById(req.params.id);
+    // Atomically find the task and update status if it is still Open
+    const task = await Task.findOneAndUpdate(
+      { _id: req.params.id, status: 'Open' },
+      { status: 'Claimed', assignedTo: req.user._id },
+      { new: true }
+    );
 
     if (!task) {
-      return res.status(404).json({ message: 'Task not found' });
-    }
-
-    if (task.status !== 'Open') {
+      // Check if task exists at all to return appropriate status
+      const exists = await Task.findById(req.params.id);
+      if (!exists) {
+        return res.status(404).json({ message: 'Task not found' });
+      }
       return res.status(400).json({ message: 'Task is no longer available' });
     }
-    task.status = 'Claimed';
-    task.assignedTo = req.user._id;
-    await task.save();
 
     res.json(task);
   } catch (error) {

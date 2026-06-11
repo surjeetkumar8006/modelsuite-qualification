@@ -1,4 +1,5 @@
-﻿import { claimTask } from '../../api/talent';
+import { claimTask } from '../../api/talent';
+import { formatDate } from '../../utils/date';
 
 const STATUS_CLASS = {
   Open:      'status-badge-Open',
@@ -34,14 +35,17 @@ const TaskCard = ({ task, showClaimButton = false, onClaimed }) => {
 
       
       {task.description && (
-        <p className="text-[13px] text-text-muted leading-relaxed">{task.description}</p>
+        <div 
+          className="text-[13px] text-text-muted leading-relaxed rich-text-display"
+          dangerouslySetInnerHTML={{ __html: task.description }}
+        />
       )}
 
       {/* Meta row */}
       <div className="flex items-center justify-between flex-wrap gap-2 mt-auto">
         
         <span className="text-[12px] text-text-faint">
-          {task.dueDate ? `Due: ${task.dueDate}` : 'No due date'}
+          {task.dueDate ? `Due: ${formatDate(task.dueDate)}` : 'No due date'}
         </span>
         {task.createdBy?.name && (
           <span className="text-[12px] text-text-faint">By {task.createdBy.name}</span>

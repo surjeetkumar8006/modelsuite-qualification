@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import SubmitTaskModal from './SubmitTaskModal';
+import { formatDate as fmtDate } from '../../utils/date';
 
 /* ── Status badge classes ── */
 const STATUS_CLASS = {
@@ -26,14 +27,7 @@ const IconUpload = () => (
   </svg>
 );
 
-const fmtDate = (raw) => {
-  if (!raw) return null;
-  try {
-    const d = new Date(raw);
-    if (isNaN(d)) return raw;
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  } catch { return raw; }
-};
+
 
 const MyTasksList = ({ tasks, onRefresh }) => {
   const [submitTarget, setSubmitTarget] = useState(null);

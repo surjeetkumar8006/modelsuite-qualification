@@ -1,5 +1,6 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { createTask, fetchTalents } from '../../api/tasks';
+import RichTextEditor from './RichTextEditor';
 
 const STATUS_OPTIONS = ['Open', 'Claimed', 'Submitted', 'Approved', 'Rejected'];
 
@@ -55,8 +56,11 @@ const CreateTaskModal = ({ onClose, onCreated }) => {
 
           <div className="flex flex-col gap-1.5">
             <label className={labelCls}>Description</label>
-            <textarea name="description" value={form.description} onChange={handleChange}
-              rows={3} placeholder="Describe the task deliverables..." className={inputCls} />
+            <RichTextEditor
+              value={form.description}
+              onChange={(val) => setForm((p) => ({ ...p, description: val }))}
+              placeholder="Describe the task deliverables..."
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-4">

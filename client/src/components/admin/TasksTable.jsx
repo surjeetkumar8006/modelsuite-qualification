@@ -32,6 +32,11 @@ const fmtDate = (raw) => {
   } catch { return raw; }
 };
 
+const stripHtml = (html) => {
+  if (!html) return '';
+  return html.replace(/<[^>]*>/g, '');
+};
+
 /* ── Status badge class ── */
 const STATUS_CLASS = {
   Open:      'status-badge-Open',
@@ -92,7 +97,7 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
                 </span>
                 {task.description && (
                   <span className="block truncate" style={{ color: '#4B5563', fontSize: '12px', maxWidth: '240px' }}>
-                    {task.description}
+                    {stripHtml(task.description)}
                   </span>
                 )}
               </td>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Sidebar from '../../components/admin/Sidebar';
 import SubmissionReviewModal from '../../components/admin/SubmissionReviewModal';
 import { fetchAllSubmissions } from '../../api/submissions';
+import { formatDate } from '../../utils/date';
 
 const REVIEW_STATUS_CLASS = {
   Pending:  'status-badge-Submitted',
@@ -128,9 +129,9 @@ const SubmissionsPage = () => {
                         )}
                       </td>
 
-                      {/* Submitted at — raw ISO */}
+                      {/* Submitted at — formatted */}
                       <td className={`${tdCls} text-text-muted text-[13px] whitespace-nowrap`}>
-                        {sub.createdAt}
+                        {formatDate(sub.createdAt)}
                       </td>
 
                       {/* Review status */}
