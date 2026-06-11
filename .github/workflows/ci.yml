@@ -164,7 +164,11 @@ jobs:
               const pr = prObj.number;
               const author = prObj.user ? prObj.user.login : '';
               const body = `@${author}\n\nThe following CI jobs failed:\n\n${failures}\nLogs: ${runUrl}`;
-              await github.rest.issues.createComment({ owner, repo, issue_number: pr, body });
+              try {
+                await github.rest.issues.createComment({ owner, repo, issue_number: pr, body });
+              } catch (err) {
+                console.log('Failed to post comment (likely due to read-only token on fork):', err.message);
+              }
             }
         env:
           FAILURES: ${{ steps.build-failure.outputs.failures }}
@@ -215,9 +219,13 @@ jobs:
               `- [ ] Test functionality locally if needed\n\n` +
               `*This PR is ready for human review.*`;
 
-            await github.rest.issues.createComment({
-              owner,
-              repo,
-              issue_number: pr,
-              body
-            });
+            try {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: pr,
+                body
+              });
+            } catch (err) {
+              console.log('Failed to post comment (likely due to read-only token on fork):', err.message);
+            }
